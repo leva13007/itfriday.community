@@ -3,6 +3,11 @@
 Versioning: `1.<stream>.<patch>` — see "Versioning" in `CLAUDE.md`.
 Newest first. Not published on the site (`srcExclude`).
 
+## 1.29.7 — 2026-11-28
+
+### Changed
+- Streams, Speakers and Posts index pages use the same 1024 px content column as the home page instead of the default 752–784 px doc width (`pageClass: page-wide` + CSS in `style.css`, UA + EN)
+
 ## 1.29.6 — 2026-11-28
 
 ### Fixed

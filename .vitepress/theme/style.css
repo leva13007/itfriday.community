@@ -91,3 +91,14 @@
 .itf-chip.human:hover { border-color: var(--itf-warm-2); }
 .itf-chip.active { border-color: var(--vp-c-brand-1); background: var(--vp-c-brand-soft); color: var(--vp-c-brand-1); }
 .itf-chip.active .count { color: var(--vp-c-brand-1); }
+
+/* List pages (streams, speakers, posts): frontmatter `pageClass: page-wide`.
+   The default doc layout caps content at 752–784 px for reading width; tables and grids
+   need more. Same 1024 px text column as the home page .home-container (1152 − 2×64). */
+@media (min-width: 960px) {
+  .Layout.page-wide .VPDoc:not(.has-sidebar) .container,
+  .Layout.page-wide .VPDoc:not(.has-sidebar) .content {
+    max-width: 1088px;
+  }
+  .Layout.page-wide .VPDoc:not(.has-sidebar) .content { flex: 1; }
+}
