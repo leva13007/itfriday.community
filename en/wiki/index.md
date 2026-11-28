@@ -1,4 +1,5 @@
 ---
+aside: false
 description: "IT Friday wiki: the community's mission, values, stream formats and governance model."
 ---
 

@@ -1,4 +1,5 @@
 ---
+aside: false
 description: "Archive of all IT Friday streams — with notes, key takeaways, timecodes and resources."
 ---
 

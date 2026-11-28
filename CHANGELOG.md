@@ -3,6 +3,11 @@
 Versioning: `1.<stream>.<patch>` — see "Versioning" in `CLAUDE.md`.
 Newest first. Not published on the site (`srcExclude`).
 
+## 1.29.6 — 2026-11-28
+
+### Fixed
+- Empty right-hand outline column (`.aside`) no longer eats ~256 px on wide screens on pages with no `##` headings: `aside: false` on Streams, Speakers, Posts and Wiki index pages (UA + EN)
+
 ## 1.29.5 — 2026-11-27
 
 ### Added
