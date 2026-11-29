@@ -3,6 +3,7 @@ title: "How to install Docker on Mac"
 description: "Step-by-step Docker Desktop install on macOS (Apple Silicon and Intel): terminal checks, first container, localhost:8080 and cleanup. The text version of the video."
 date: 2026-11-29
 tags: [tech]
+image: https://i.ytimg.com/vi/xXowHf1yu5M/maxresdefault.jpg
 ---
 
 # How to install Docker on Mac: Docker Desktop, your first container, and cleanup

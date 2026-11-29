@@ -101,12 +101,18 @@ export default defineConfig({
     // Stream pages: their own cover instead of the generic logo
     const num = rel.match(/^(?:en\/)?streams\/(\d{3})\.md$/)?.[1]
     const cover = num && existsSync(resolve(ROOT, `public/streams/${num}.png`)) ? `/streams/${num}.png` : null
-    head.push(
-      ['meta', { property: 'og:image', content: SITE + (cover ?? card) }],
-      ['meta', { property: 'og:image:width', content: cover ? '1380' : '1200' }],
-      ['meta', { property: 'og:image:height', content: cover ? '776' : '630' }],
-      ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    )
+    // Any other page (posts): optional `image:` in frontmatter — a /public path or an absolute https URL
+    const fmImage: string | undefined = pageData.frontmatter.image
+    if (fmImage && !cover) {
+      head.push(['meta', { property: 'og:image', content: /^https?:/.test(fmImage) ? fmImage : SITE + fmImage }])
+    } else {
+      head.push(
+        ['meta', { property: 'og:image', content: SITE + (cover ?? card) }],
+        ['meta', { property: 'og:image:width', content: cover ? '1380' : '1200' }],
+        ['meta', { property: 'og:image:height', content: cover ? '776' : '630' }],
+      )
+    }
+    head.push(['meta', { name: 'twitter:card', content: 'summary_large_image' }])
 
     // VideoObject JSON-LD: Google can show the page as a video result (the video is embedded via <StreamVideo />).
     // Only for streams that already happened — an upcoming stream has no uploadDate yet.

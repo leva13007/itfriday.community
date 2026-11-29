@@ -3,6 +3,12 @@
 Versioning: `1.<stream>.<patch>` — see "Versioning" in `CLAUDE.md`.
 Newest first. Not published on the site (`srcExclude`).
 
+## 1.29.9 — 2026-11-29
+
+### Added
+- Posts can set their own link-preview image: optional `image:` in frontmatter (`/public` path or https URL) becomes `og:image` instead of the generic card
+- Docker on Mac post (UA + EN) uses its YouTube video thumbnail as the preview
+
 ## 1.29.8 — 2026-11-29
 
 ### Added

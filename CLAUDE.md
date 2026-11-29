@@ -222,6 +222,7 @@ No fixed schedule. Publish when there's something worth saying.
    description: "..."
    date: YYYY-MM-DD
    tags: [community]   # community | tech | career
+   image: /posts/slug.png  # optional link-preview card (og:image): /public path or https URL, e.g. a YouTube thumbnail
    ---
    ```
 3. Add a link entry at the **top** of `posts/index.md` and `en/posts/index.md` (newest first)

@@ -3,6 +3,7 @@ title: "Як встановити Docker на Mac"
 description: "Покрокове встановлення Docker Desktop на macOS (Apple Silicon та Intel): перевірка в терміналі, перший контейнер, localhost:8080 і прибирання. Текстова версія відео."
 date: 2026-11-29
 tags: [tech]
+image: https://i.ytimg.com/vi/xXowHf1yu5M/maxresdefault.jpg
 ---
 
 # Як встановити Docker на Mac: Docker Desktop, перший контейнер і прибирання
