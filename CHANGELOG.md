@@ -3,6 +3,12 @@
 Versioning: `1.<stream>.<patch>` — see "Versioning" in `CLAUDE.md`.
 Newest first. Not published on the site (`srcExclude`).
 
+## 1.30.0 — 2026-11-29
+
+### Added
+- Stream #030 announce (4 Dec 2026): Serhii Lytvyn — “Senior in Code, Junior on the Call”, live demo of techspeak.app (UA + EN), cover `030.png` + `030.webp`
+- Speaker profile `serhii-lytvyn`: #030 appearance row, “Workplace English” topic
+
 ## 1.29.9 — 2026-11-29
 
 ### Added
