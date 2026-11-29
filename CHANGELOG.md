@@ -3,6 +3,11 @@
 Versioning: `1.<stream>.<patch>` — see "Versioning" in `CLAUDE.md`.
 Newest first. Not published on the site (`srcExclude`).
 
+## 1.29.8 — 2026-11-29
+
+### Added
+- Post «Як встановити Docker на Mac» / “How to install Docker on Mac” (UA + EN): text companion to the first Lego tutorial video (youtu.be/xXowHf1yu5M) — embedded video, step-by-step install, command cheat sheet, troubleshooting, link-out to the Lego series
+
 ## 1.29.7 — 2026-11-28
 
 ### Changed
