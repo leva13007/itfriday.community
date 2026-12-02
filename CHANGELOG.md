@@ -3,6 +3,12 @@
 Versioning: `1.<stream>.<patch>` — see "Versioning" in `CLAUDE.md`.
 Newest first. Not published on the site (`srcExclude`).
 
+## 1.30.1 — 2026-12-02
+
+### Added
+- Post «Як я перестав підганяти CV вручну» / “How I stopped tailoring my CV by hand” (UA + EN): the story of cv-pdf-generator v1 (local Node.js + Puppeteer) and v2 (in-browser, GitHub Pages), how to use v2, what's under the hood
+- Screenshot of CV PDF Generator 2: `public/posts/cv-pdf-generator-2.webp` (shown on the page) + `.png` (link-preview `image:`)
+
 ## 1.30.0 — 2026-11-29
 
 ### Added

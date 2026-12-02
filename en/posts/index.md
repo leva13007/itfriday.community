@@ -22,6 +22,7 @@ Tags: `community` — about the community · `tech` — technical content · `ca
 
 | Date | Title | Tags |
 |------|-------|------|
+| Dec 2, 2026 | [How I stopped tailoring my CV by hand](./2026-12-02-cv-pdf-generator.md) | `tech` `career` |
 | Nov 29, 2026 | [How to install Docker on Mac](./2026-11-29-install-docker-on-mac.md) | `tech` |
 | Oct 29, 2026 | [How I turned a conference into an article for my team](./2026-10-29-serverlessdays-article-for-team.md) | `career` `tech` |
 | Jun 22, 2026 | [Web Push API](./2026-06-22-web-push-api.md) | `tech` |
