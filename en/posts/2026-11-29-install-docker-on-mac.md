@@ -214,7 +214,7 @@ If you hit a different error, leave a comment under the video or ask in our [Tel
 
 This brick is a prerequisite for the next ones. The long-term goal of the series is IT process automation built on [Plane](https://plane.so) (a free Jira alternative) and AI agents: from a prompt to tickets, acceptance criteria and further down the chain. Every step is its own short video and its own article, linking to each other.
 
-The next brick is running Plane locally with Docker. A link will appear here once it's out.
+**Next brick:** [how to install Plane on Mac](./2026-12-07-install-plane-on-mac.md) — a free self-hosted alternative to Jira and Trello that runs on exactly this Docker setup.
 
 ## Resources
 

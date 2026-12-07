@@ -3,6 +3,14 @@
 Versioning: `1.<stream>.<patch>` — see "Versioning" in `CLAUDE.md`.
 Newest first. Not published on the site (`srcExclude`).
 
+## 1.30.2 — 2026-12-07
+
+### Added
+- Post «Як встановити Plane на Mac» / “How to install Plane on Mac” (UA + EN): text companion to the second Lego video (youtu.be/NSJ-U7WGG1s) — why Plane vs Jira/Trello (incl. Plane as a learning sandbox for PM/QA/BA and a playground for AI automation via REST API + MCP, and an honest downsides list), setup.sh Install/Start, plane.env, first workspace/project/board, managing Plane, cheat sheet, troubleshooting; `image:` = video thumbnail
+
+### Changed
+- Docker post (UA + EN): “What's next” now links to the Plane post instead of a placeholder
+
 ## 1.30.1 — 2026-12-02
 
 ### Added
