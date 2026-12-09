@@ -23,6 +23,7 @@ IT Recruitment · Technical Hiring · Interviews · Careers · MilTech · AI
 
 | Stream | Role | Topic | Date |
 |--------|------|-------|------|
+| [#031](/en/streams/031) | Guest | Why Aren't You Getting Hired: HR on Where Your Job Search Breaks, Part 2 — interview | 11.12.2026 |
 | [#025](/en/streams/025) | Guest | Hiring Without Filters: Recruiter vs Developer, Part 1 — interview | 30.10.2026 |
 
 ---

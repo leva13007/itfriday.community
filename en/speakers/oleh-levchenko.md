@@ -24,6 +24,7 @@ React · Node.js · TypeScript · AWS · System Design · IT Career · Community
 
 | Stream | Role | Topic | Date |
 |--------|------|-------|------|
+| [#031](/en/streams/031) | Interviewer | Why Aren't You Getting Hired: HR on Where Your Job Search Breaks, Part 2 — interview with Yuliia Kaiunko | 11.12.2026 |
 | [#029](/en/streams/029) | Speaker | AI in the Team: Rules, Skills and Who We Need Now — an open conversation with the audience | 27.11.2026 |
 | [#028](/en/streams/028) | Speaker | JavaScript fixed Date after 30 years — the Temporal API with live console examples | 20.11.2026 |
 | [#027](/en/streams/027) | Interviewer | How to Find a Tech Job Right Now: Mobile and Web Experience — interview with Vladyslav Barankevych | 13.11.2026 |

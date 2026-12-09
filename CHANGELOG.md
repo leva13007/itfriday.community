@@ -3,6 +3,12 @@
 Versioning: `1.<stream>.<patch>` — see "Versioning" in `CLAUDE.md`.
 Newest first. Not published on the site (`srcExclude`).
 
+## 1.31.0 — 2026-12-09
+
+### Added
+- Stream #031 announce (11 Dec 2026): Yuliia Kaiunko, Part 2 — «Чому вас не наймають» / “Why Aren't You Getting Hired” (UA + EN), links back to #025, Twitch line, cover `031.png` + `031.webp`
+- Speaker profiles `yuliia-kaiunko` and `oleh-levchenko`: #031 appearance rows
+
 ## 1.30.2 — 2026-12-07
 
 ### Added
