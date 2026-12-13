@@ -3,6 +3,12 @@
 Versioning: `1.<stream>.<patch>` — see "Versioning" in `CLAUDE.md`.
 Newest first. Not published on the site (`srcExclude`).
 
+## 1.31.1 — 2026-12-09
+
+### Added
+- Post «Святкові п'ятниці: пишіть листи Миколаю» / “Holiday Fridays: write a letter to St. Nicholas” (UA + EN, `community`): holiday episodes on 25 Dec (2026 recap + wishes) and 1 Jan (2027 plans), Google Form for community letters, deadline 22 Dec
+- Home CTA and schedule page (UA + EN): holiday-episodes note linking to the post
+
 ## 1.31.0 — 2026-12-09
 
 ### Added

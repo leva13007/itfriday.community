@@ -22,6 +22,7 @@ Tags: `community` — about the community · `tech` — technical content · `ca
 
 | Date | Title | Tags |
 |------|-------|------|
+| Dec 9, 2026 | [Holiday Fridays: write a letter to St. Nicholas](./2026-12-09-lysty-mykolayu.md) | `community` |
 | Dec 7, 2026 | [How to install Plane on Mac](./2026-12-07-install-plane-on-mac.md) | `tech` |
 | Dec 2, 2026 | [How I stopped tailoring my CV by hand](./2026-12-02-cv-pdf-generator.md) | `tech` `career` |
 | Nov 29, 2026 | [How to install Docker on Mac](./2026-11-29-install-docker-on-mac.md) | `tech` |
