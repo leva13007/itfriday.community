@@ -64,6 +64,13 @@ const speakers = [
     org: 'Sombra',
     profile: '/speakers/vladyslav-barankevych',
   },
+  {
+    avatar: '/speakers/andrii-tkach.jpg',
+    name: 'Андрій Ткач',
+    title: 'Інженер-програміст',
+    org: '',
+    profile: '/speakers/andrii-tkach',
+  },
 ]
 </script>
 

@@ -3,6 +3,12 @@
 Versioning: `1.<stream>.<patch>` — see "Versioning" in `CLAUDE.md`.
 Newest first. Not published on the site (`srcExclude`).
 
+## 1.32.0 — 2026-12-13
+
+### Added
+- Stream #032 announce (18 Dec 2026): Andrii Tkach — «Один API на C#, Node.js, Go і Rust: з чого почати бекенд» / “One API in C#, Node.js, Go and Rust: Where to Start with Backend” (UA + EN, `backend`), links to RefTodoApi and itfriday-stories, cover `032.png` + `032.webp`
+- New speaker profile `andrii-tkach` (UA + EN): photo, bio, #032 appearance row; added to the speakers list
+
 ## 1.31.1 — 2026-12-09
 
 ### Added
