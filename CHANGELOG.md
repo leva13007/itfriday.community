@@ -3,6 +3,17 @@
 Versioning: `1.<stream>.<patch>` — see "Versioning" in `CLAUDE.md`.
 Newest first. Not published on the site (`srcExclude`).
 
+## 1.32.1 — 2026-12-18
+
+### Fixed
+- Speakers page (UA + EN): the stream count used the build time, so a stream that ended after the last deploy wasn't counted until the next one (Andrii Tkach had no badge after #032). It now uses the visitor's clock, like the home page
+
+### Added
+- `AGENTS.md`: a pointer to `CLAUDE.md` for other coding agents, excluded from the site build
+
+### Changed
+- `CLAUDE.md`: when to list the host as a participant; issue channels, folder structure and table rules brought up to date
+
 ## 1.32.0 — 2026-12-13
 
 ### Added

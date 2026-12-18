@@ -6,13 +6,12 @@ title: Speakers
 ---
 
 <script setup>
-import { data } from '../.vitepress/theme/home/streams.data'
-import { strings } from '../.vitepress/theme/home/i18n'
-import { STREAM_WINDOW_MS } from '../.vitepress/theme/home/time'
+import { useHome } from '../.vitepress/theme/home/useHome'
 
-// Number of finished streams each speaker is linked from (same data as the home page and the archive)
-const count = (slug) => data.en.filter((st) => st.start + STREAM_WINDOW_MS <= data.builtAt && st.speakers.some((sp) => sp.slug === slug)).length
-const appearances = strings.en.appearances
+// Number of finished streams each speaker is linked from. `past` follows the visitor's clock (like the home page),
+// so the badge appears as soon as a stream is over, without a rebuild.
+const { t, past } = useHome()
+const count = (slug) => past.value.filter((st) => st.speakers.some((sp) => sp.slug === slug)).length
 
 const speakers = [
   {
@@ -84,7 +83,7 @@ Want to be next? → [Become a Speaker](/en/speak)
   <a v-for="s in speakers" :key="s.name" :href="s.profile" class="speaker-card">
     <div class="speaker-top">
       <img :src="s.avatar" :alt="s.name" class="speaker-avatar" width="56" height="56" loading="lazy" />
-      <span v-if="count(s.profile.split('/').pop())" class="speaker-count">{{ appearances(count(s.profile.split('/').pop())) }}</span>
+      <span v-if="count(s.profile.split('/').pop())" class="speaker-count">{{ t.appearances(count(s.profile.split('/').pop())) }}</span>
     </div>
     <div class="speaker-info">
       <strong>{{ s.name }}</strong>

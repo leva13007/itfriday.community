@@ -44,6 +44,8 @@ pnpm images     # Optimise new covers / speaker photos (see "Performance" qualit
     oleh-levchenko.md          # Speaker profile (UA)
     oleksandr-blazheiko.md
   speak.md          # Become a Speaker — CTA + application deadline (UA)
+  issues.md         # How to report problems (UA)
+  posts/            # Community blog: index.md + YYYY-MM-DD-slug.md (UA)
   wiki/             # Community wiki (UA)
     mission.md
     values.md
@@ -56,6 +58,9 @@ pnpm images     # Optimise new covers / speaker photos (see "Performance" qualit
     streams/
     speakers.md
     speakers/
+    speak.md
+    issues.md
+    posts/
     wiki/
   public/
     CNAME           # Custom domain: itfriday.community
@@ -66,14 +71,19 @@ pnpm images     # Optimise new covers / speaker photos (see "Performance" qualit
     apple-touch-icon.png  # 180×180 home-screen icon
     streams/        # Stream covers: NNN.png (og:image) + NNN.webp (shown on pages, made by `pnpm images`)
     speakers/       # Speaker photos: {slug}.jpg, short side ≤ 240 px (when provided)
+    posts/          # Post images
+    materials/      # Slides and other files from talks
   scripts/
     optimize-images.sh  # `pnpm images` — covers → WebP, speaker photos → 240 px + no EXIF (needs: brew install webp jpeg)
     fetch-durations.mjs # `pnpm durations` (from YouTube, needs YOUTUBE_API_KEY) / `pnpm durations:sync` (UA → EN, no key)
   notes/            # Internal research/plans/brainstorms — NOT published (srcExclude)
   .vitepress/
     config.ts       # Nav, sidebar, i18n config, srcExclude
+    theme/          # Components, home data loaders and UI strings, style.css
     dist/           # Built output (do not edit manually)
+  CHANGELOG.md      # Release notes — NOT published (srcExclude)
   .github/
+    ISSUE_TEMPLATE/ # Four issue templates
     workflows/
       deploy.yml    # Auto-deploy to GitHub Pages on push to main
 ```
@@ -105,13 +115,18 @@ Add a new stream summary page:
 4. Content: `<StreamVideo />` right under the H1 (not a `![]()` cover), date, participants (with profile links), key theses, YouTube link, resources
    - `<StreamVideo />` is a lite-YouTube facade: shows `public/streams/NNN.webp` (falls back to `.png`), loads the real player only on click. It takes the video ID from the `youtube.com/live/…` link on the page — keep that link in that exact form
    - Every stream is also simulcast on Twitch: add `**Twitch:** [twitch.tv/zloyleva](https://www.twitch.tv/zloyleva)` on its own line right after the YouTube line (UA + EN; previous line ends with two spaces). Twitch is never the primary link — the player, JSON-LD and the archive use YouTube only
-   - Past streams also get `VideoObject` JSON-LD automatically (`transformHead` in `config.ts`) — nothing to add by hand
+   - Past streams also get `VideoObject` JSON-LD automatically (`transformHead` in `config.ts`) — nothing to add by hand, but it is generated at build time, so it needs a deploy after the stream has started (the `duration:` commit is enough)
 5. Resources section must include: LinkedIn, Telegram, Discord links (in that order after content-specific links)
-6. Add a row at the **top** of the "Appearances" table in **every** participant's profile (`speakers/{slug}.md` + `en/speakers/{slug}.md`) — **including the host `oleh-levchenko`**, who is the one most often forgotten (QA issue #9)
+6. Add a row at the **top** of the "Appearances" table in **every** participant's profile (`speakers/{slug}.md` + `en/speakers/{slug}.md`) (QA issue #9). The host `oleh-levchenko` counts as a participant only when active for the whole stream — see "When to list the host" below
 7. After the stream is over, add its `duration:`. By hand: write it in `streams/NNN.md` (UA) only and run `pnpm durations:sync` — it copies every UA duration into `en/streams/` and rewrites the planned length at the end of the `**Формат:**` / `**Format:**` line (`~60 хвилин`) to the real one (`2 год 58 хв` / `2 h 58 min`) on both locales. Or automatically: `YOUTUBE_API_KEY=... pnpm durations` fetches it from YouTube into both locales (the key stays in your shell, never in the repo). The home page shows "hours on air" only when every finished stream has a duration
 8. Run the pre-commit checks from "Quality rules" below
 9. If the stream has a curated chat file (`it_community_stuff/streams/NNN/stream-NN-chat.md`), add a `## З чату` / `## From the chat` section — see "Chat highlights" below
 10. Release: announcing a new stream bumps `version` to `1.NNN.0` (post-stream edits are patches) + `CHANGELOG.md` entry + `vX.Y.Z` tag — see "Versioning & changelog"
+
+### When to list the host
+
+- **List the host** (participants on the stream page + a row in the host's profile, UA + EN) when they take an active part throughout the stream: an interview, a joint talk, a solo episode.
+- **Don't list the host** when they only run a guest's talk and now and then ask questions, their own or the audience's. That is the guest's stream, not the host's.
 
 ### Chat highlights (`## З чату` / `## From the chat`)
 
@@ -174,15 +189,15 @@ Share cards: pages without their own cover use `public/og-image.png` / `og-image
 
 **All tables on the site must be sorted newest-first (descending by date):**
 - Speaker profile "Appearances" tables: most recent stream at the top
-- Stream index (`streams/index.md`): most recent stream at the top
+- Posts index (`posts/index.md`): most recent post at the top
 
-When adding a new entry to any table, insert it at the **top**, not the bottom.
+When adding a new entry to any of these tables, insert it at the **top**, not the bottom. The stream archive (`streams/index.md`) is generated and sorts itself.
 
 ### Speaker data to collect (before publishing profile)
 
 Mandatory: full name (UA + EN), title/role (UA + EN), LinkedIn URL, project link (if demoing).
 Optional: company, city/country.
-See full checklist in `streams/CLAUDE.md` → "Guest / Speaker Info".
+See full checklist in the content repo: `it_community_stuff/streams/CLAUDE.md` → "Guest / Speaker Info".
 
 ### Avatars
 
@@ -232,7 +247,7 @@ No fixed schedule. Publish when there's something worth saying.
 - `tech` — technical content, tools, ecosystem
 - `career` — career, relocation, burnout, job search
 
-Future: a VitePress data loader + Vue component for tag filtering. For now, maintain the list manually.
+The home page picks up the newest 3 posts by itself (`home/posts.data.ts`); the tables in `posts/index.md` and `en/posts/index.md` are maintained by hand. Future: build them from the same loader, with tag filtering.
 
 ---
 
@@ -240,12 +255,11 @@ Future: a VitePress data loader + Vue component for tag filtering. For now, main
 
 **`/issues.md`** (UA) and **`/en/issues.md`** (EN) — explains how to report problems.
 
-Three channels:
-- **Site bugs** → GitHub Issues: `github.com/leva13007/itfriday.community/issues`
-- **Talk inaccuracies** → Telegram chat (content repo is private for now)
-- **Missing promised materials** → Telegram chat with `#матеріали` tag
+Channels (keep in step with the table in `issues.md`):
+- **Site bugs** and **talk inaccuracies** → GitHub Issues: `github.com/leva13007/itfriday.community/issues`
+- **Missing promised materials** and **ideas** → GitHub Issues or the Telegram chat
 
-When the content repo becomes public on GitHub, update `issues.md` to add a direct GitHub link for content issues.
+Each type has its own template in `.github/ISSUE_TEMPLATE/` (`bug_report`, `content_issue`, `missing_materials`, `suggestion`).
 
 ### QA bug workflow
 
@@ -258,7 +272,7 @@ A QA team files site bugs as GitHub issues labelled `bug` (with REQ-/TC- referen
 
 ## Internal Notes (`/notes`)
 
-Research, plans, idea breakdowns, brainstorms. Excluded from the VitePress build via `srcExclude` in `.vitepress/config.ts` (together with `README.md` and `CLAUDE.md`) — never rendered on the site.
+Research, plans, idea breakdowns, brainstorms. Excluded from the VitePress build via `srcExclude` in `.vitepress/config.ts` (together with `README.md`, `CLAUDE.md`, `AGENTS.md` and `CHANGELOG.md`) — never rendered on the site.
 
 **But the repo is public on GitHub** — notes are visible there. No secrets, personal data, or private arrangements with speakers.
 
@@ -286,7 +300,7 @@ Each rule below was a real bug, fixed in QA cycle 1 (October 2026). Check them w
 
 | Area | Rule | Was |
 |---|---|---|
-| Speaker profiles | Every stream a speaker appears on is in their "Appearances" table (UA + EN), host included | #9 |
+| Speaker profiles | Every stream a speaker appears on is in their "Appearances" table (UA + EN); the host only on streams where they are an active participant ("When to list the host") | #9 |
 | Links | Only `https://`, relative and `mailto:` links. Browser-internal URLs (`chrome://`, `about:`, `edge://`, `file://`) go in inline code with a "paste into the address bar" hint, never as `[text](url)` | #8 |
 | Images | Every meaningful `<img>`/`![]()` has a non-empty alt. The header logo alt is set per locale in `config.ts` (`logo.alt`); keep it when touching `logo` or `siteTitle` | #6 |
 | i18n | No English UI text on UA pages. Default theme strings are translated in `locales.root.themeConfig` (`outline`, `docFooter`, `notFound`, …); custom Vue components take strings from `.vitepress/theme/home/i18n.ts`, never hardcoded | #5 |
