@@ -3,6 +3,15 @@
 Versioning: `1.<stream>.<patch>` — see "Versioning" in `CLAUDE.md`.
 Newest first. Not published on the site (`srcExclude`).
 
+## 1.33.0 — 2026-12-23
+
+### Added
+- Stream #033 announce (25 Dec 2026): solo holiday episode «Наш 2026 в IT» / “Our 2026 in IT” (UA + EN, `community`), cover `033.png` + `033.webp`
+- Speaker profile `oleh-levchenko`: #033 appearance row
+
+### Changed
+- Home CTA, schedule page and the St. Nicholas letters post (UA + EN): 25 Dec is live instead of pre-recorded, wishes moved to 1 Jan, letters accepted until the stream starts (was 22 Dec)
+
 ## 1.32.1 — 2026-12-18
 
 ### Fixed
