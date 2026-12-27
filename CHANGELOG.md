@@ -3,6 +3,11 @@
 Versioning: `1.<stream>.<patch>` — see "Versioning" in `CLAUDE.md`.
 Newest first. Not published on the site (`srcExclude`).
 
+## 1.33.1 — 2026-12-27
+
+### Changed
+- Streams #029–#032 (UA + EN): real durations added, planned length on the format line replaced with the actual one
+
 ## 1.33.0 — 2026-12-23
 
 ### Added
