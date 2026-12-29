@@ -3,6 +3,15 @@
 Versioning: `1.<stream>.<patch>` — see "Versioning" in `CLAUDE.md`.
 Newest first. Not published on the site (`srcExclude`).
 
+## 1.33.5 — 2026-12-29
+
+### Added
+- Live chat page for stream #033 (`/streams/033/chat`, UA): viewers' messages with timecodes that open that moment in the video. EN has a short page that links to it. Linked from the stream page; excluded from the site search
+- `pnpm chat [NNN …]` (`scripts/build-chat.mjs`): builds these pages from chats saved in the content repo
+
+### Changed
+- `scripts/lib/stream-page.mjs`: code shared by the transcript and chat scripts
+
 ## 1.33.4 — 2026-12-29
 
 ### Added

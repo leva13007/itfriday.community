@@ -19,6 +19,7 @@
 
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { addLink, clock, escape, quoteless, streamInfo } from './lib/stream-page.mjs'
 
 const RAW = process.env.TRANSCRIPTS_DIR ?? '../it_community_stuff/streams'
 const asked = process.argv.slice(2)
@@ -31,30 +32,9 @@ const SECTION = 600 // seconds per heading when the stream page has no timecodes
 const SOFT = 70 // words: end the paragraph at the next sentence end
 const HARD = 160 // words: end it anyway
 
-function streamInfo(path) {
-  const src = readFileSync(path, 'utf8')
-  const title = src.match(/^# #\d{3} — (.+)$/m)?.[1].replace(/\s+·\s+[^·]+$/, '')
-  const id = src.match(/youtube\.com\/live\/([\w-]+)/)?.[1]
-  if (!title || !id) throw new Error(`${path}: no H1 or youtube.com/live/ link`)
-  // Chapters come from the timecode list: `- [0:03:03](…) — Title`
-  const chapters = [...src.matchAll(/^- \[(\d+):(\d\d):(\d\d)\]\([^)]*\) — (.+)$/gm)]
-    .map(([, h, m, s, name]) => ({ time: h * 3600 + m * 60 + +s, name }))
-  return { title, id, chapters }
-}
-const clock = (s) => `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`
-const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-  .replace(/[\\`*_[\]#|~]/g, '\\$&').replace(/\{/g, '&#123;').replace(/\}/g, '&#125;')
-
 const clean = (s) => s.replace(/\[\s*__\s*\]/g, '[…]').replace(/\[(?!сміх\]|…\])[^\]]*\]/g, ' ')
 
-/** Adds a transcript link under the video links of a stream page (once) */
-function addLink(path, line) {
-  const src = readFileSync(path, 'utf8')
-  if (src.includes('/transcript)')) return
-  const after = src.match(/^\*\*Twitch:\*\*.*$/m)?.[0] ?? src.match(/^\*\*YouTube:.*$/m)?.[0]
-  if (!after) throw new Error(`${path}: no YouTube line`)
-  writeFileSync(path, src.replace(after, () => `${after.trimEnd()}  \n${line}`))
-}
+const LINK_AFTER = [/^\*\*Twitch:\*\*.*$/m, /^\*\*YouTube:.*$/m]
 
 /** Captions file → [{ time, word }], time in whole seconds */
 function readWords(input) {
@@ -115,7 +95,6 @@ function build(num, input) {
     body += `\n${at} ${p.turn ? '— ' : ''}${escape(p.words.join(' '))}\n`
   }
 
-  const quoteless = (s) => s.replace(/"/g, '')
   mkdirSync(`streams/${num}`, { recursive: true })
   mkdirSync(`en/streams/${num}`, { recursive: true })
 
@@ -147,8 +126,8 @@ The stream was in Ukrainian, so the full transcript is available in Ukrainian on
 
 [Read the full transcript (in Ukrainian)](/streams/${num}/transcript)
 `)
-  addLink(`streams/${num}.md`, `**Транскрипт:** [повний текст із таймкодами](/streams/${num}/transcript)`)
-  addLink(`en/streams/${num}.md`, `**Transcript:** [full text with timecodes](/en/streams/${num}/transcript) (in Ukrainian)`)
+  addLink(`streams/${num}.md`, '/transcript)', `**Транскрипт:** [повний текст із таймкодами](/streams/${num}/transcript)`, LINK_AFTER)
+  addLink(`en/streams/${num}.md`, '/transcript)', `**Transcript:** [full text with timecodes](/en/streams/${num}/transcript) (in Ukrainian)`, LINK_AFTER)
   console.log(`#${num}: ${words.filter((w) => w.word !== '>>').length} words, ${paragraphs.length} paragraphs → streams/${num}/transcript.md`)
 }
 

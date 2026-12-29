@@ -1,6 +1,6 @@
 {
   "name": "site",
-  "version": "1.33.4",
+  "version": "1.33.5",
   "description": "",
   "type": "module",
   "scripts": {
@@ -10,7 +10,8 @@
     "images": "bash scripts/optimize-images.sh",
     "durations": "node scripts/fetch-durations.mjs",
     "durations:sync": "node scripts/fetch-durations.mjs --sync",
-    "transcript": "node scripts/build-transcript.mjs"
+    "transcript": "node scripts/build-transcript.mjs",
+    "chat": "node scripts/build-chat.mjs"
   },
   "keywords": [],
   "author": "",
