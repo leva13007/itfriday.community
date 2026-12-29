@@ -13,6 +13,7 @@
 // Get the captions (run in streams/NNN/transcript/ of the content repo):
 //   yt-dlp --skip-download --write-auto-subs --sub-langs '.*-orig' --sub-format json3 -o raw <youtube url>
 //
+// Headings are the timecodes of the stream page (`## Таймкоди`); without them, one heading per 10 minutes.
 // Wording is kept as recognised. Removed: noise labels such as [прочищення горла] ([сміх] stays).
 // Words YouTube masked as [ __ ] become […].
 
@@ -26,7 +27,7 @@ if (asked.some((n) => !/^\d{3}$/.test(n))) {
   process.exit(1)
 }
 
-const SECTION = 600 // seconds per heading
+const SECTION = 600 // seconds per heading when the stream page has no timecodes
 const SOFT = 70 // words: end the paragraph at the next sentence end
 const HARD = 160 // words: end it anyway
 
@@ -35,7 +36,10 @@ function streamInfo(path) {
   const title = src.match(/^# #\d{3} — (.+)$/m)?.[1].replace(/\s+·\s+[^·]+$/, '')
   const id = src.match(/youtube\.com\/live\/([\w-]+)/)?.[1]
   if (!title || !id) throw new Error(`${path}: no H1 or youtube.com/live/ link`)
-  return { title, id }
+  // Chapters come from the timecode list: `- [0:03:03](…) — Title`
+  const chapters = [...src.matchAll(/^- \[(\d+):(\d\d):(\d\d)\]\([^)]*\) — (.+)$/gm)]
+    .map(([, h, m, s, name]) => ({ time: h * 3600 + m * 60 + +s, name }))
+  return { title, id, chapters }
 }
 const clock = (s) => `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -93,11 +97,20 @@ function build(num, input) {
     current.words.push(word)
   }
 
+  // Headings: the chapters of the stream page, or one per SECTION if it has none yet
+  const heading = (time) => {
+    if (!ua.chapters.length) {
+      const start = Math.floor(time / SECTION) * SECTION
+      return `## ${clock(start)} {#t-${start / 60}}`
+    }
+    const chapter = ua.chapters.findLast((c) => c.time <= time) ?? ua.chapters[0]
+    return `## ${chapter.name} {#c-${chapter.time}}`
+  }
   let body = ''
-  let section = -1
+  let last = null
   for (const p of paragraphs.filter((x) => x.words.length)) {
-    const s = Math.floor(p.time / SECTION)
-    if (s !== section) { section = s; body += `\n## ${clock(s * SECTION)} {#t-${s * SECTION / 60}}\n` }
+    const h = heading(p.time)
+    if (h !== last) { last = h; body += `\n${h}\n` }
     const at = `[${clock(p.time)}](https://www.youtube.com/watch?v=${ua.id}&t=${p.time}s)`
     body += `\n${at} ${p.turn ? '— ' : ''}${escape(p.words.join(' '))}\n`
   }

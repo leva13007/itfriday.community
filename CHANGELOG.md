@@ -3,6 +3,16 @@
 Versioning: `1.<stream>.<patch>` — see "Versioning" in `CLAUDE.md`.
 Newest first. Not published on the site (`srcExclude`).
 
+## 1.33.4 — 2026-12-29
+
+### Added
+- Key takeaways (8 per stream) and timecodes linked to the video for all 33 streams, UA + EN
+- Transcript pages: topic headings instead of 10-minute blocks, taken from the timecodes on the stream page
+
+### Changed
+- #001–#004, #006–#008: takeaways rewritten from the recordings; #001 and #002 also got new timecodes
+- #003, #006, #007, #008: new page descriptions
+
 ## 1.33.3 — 2026-12-29
 
 ### Added
