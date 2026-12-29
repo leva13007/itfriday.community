@@ -3,6 +3,11 @@
 Versioning: `1.<stream>.<patch>` — see "Versioning" in `CLAUDE.md`.
 Newest first. Not published on the site (`srcExclude`).
 
+## 1.33.6 — 2026-12-29
+
+### Added
+- Live chat pages for streams #006, #010 and #011 (UA, short EN pages), linked from the stream pages
+
 ## 1.33.5 — 2026-12-29
 
 ### Added
