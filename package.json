@@ -1,6 +1,6 @@
 {
   "name": "site",
-  "version": "1.33.2",
+  "version": "1.33.3",
   "description": "",
   "type": "module",
   "scripts": {
@@ -9,7 +9,8 @@
     "preview": "vitepress preview",
     "images": "bash scripts/optimize-images.sh",
     "durations": "node scripts/fetch-durations.mjs",
-    "durations:sync": "node scripts/fetch-durations.mjs --sync"
+    "durations:sync": "node scripts/fetch-durations.mjs --sync",
+    "transcript": "node scripts/build-transcript.mjs"
   },
   "keywords": [],
   "author": "",

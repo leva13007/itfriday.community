@@ -3,6 +3,12 @@
 Versioning: `1.<stream>.<patch>` — see "Versioning" in `CLAUDE.md`.
 Newest first. Not published on the site (`srcExclude`).
 
+## 1.33.3 — 2026-12-29
+
+### Added
+- Full transcripts of all 33 streams (`/streams/NNN/transcript`, UA): YouTube auto-captions split into paragraphs, every timecode opens that moment in the video. EN has a short page that links to the Ukrainian text. Linked from every stream page; excluded from the site search
+- `pnpm transcript [NNN …]` (`scripts/build-transcript.mjs`): builds these pages from raw captions (`.json3` or `.sbv`)
+
 ## 1.33.2 — 2026-12-27
 
 ### Changed
