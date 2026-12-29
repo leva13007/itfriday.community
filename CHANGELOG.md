@@ -3,6 +3,12 @@
 Versioning: `1.<stream>.<patch>` — see "Versioning" in `CLAUDE.md`.
 Newest first. Not published on the site (`srcExclude`).
 
+## 1.33.7 — 2026-12-29
+
+### Added
+- Live chat pages for streams #031 and #032 (UA, short EN pages), restored from screenshots: no timecodes, some messages may be missing
+- `pnpm chat`: also builds pages from a hand-typed `chat/messages.txt`
+
 ## 1.33.6 — 2026-12-29
 
 ### Added
