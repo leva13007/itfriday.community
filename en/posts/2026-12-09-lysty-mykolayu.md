@@ -12,6 +12,8 @@ _Oleh Levchenko · IT Friday · December 2026_
 ---
 
 > **Update, 23 December:** the 25 December episode will be live, not pre-recorded: [our 2026 recap together](/en/streams/033). Wishes have moved to 1 January, along with plans for 2027. Letters are open right up until we go live on 25 December.
+>
+> **Update, 31 December:** 1 January will be live too: [plans for 2027, yours and mine](/en/streams/034). The form is still open, and I will read new letters in that episode.
 
 This year two Fridays land on holidays: 25 December and 1 January. Nobody wants to sit through a stream on those evenings, neither guests nor viewers. That's fine: holidays are better spent with the people close to you.
 
@@ -34,6 +36,6 @@ It has three questions, all optional:
 
 Answering just one is fine. Sign with your name, a nickname, or stay anonymous: the form doesn't collect emails. I'll read the most interesting letters on air, St. Nicholas style.
 
-**Deadline: ~~22 December~~ right up until we go live on 25 December, 19:00 London / 21:00 Kyiv.**
+**Deadline: ~~22 December~~ right up until we go live on 1 January, 19:00 London / 21:00 Kyiv.**
 
 First job, layoff, new stack, burnout, promotion, relocation: any honest story about your year is worth more than a polished one. That's what we're here for.

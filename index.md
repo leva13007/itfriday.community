@@ -11,6 +11,6 @@ markdownStyles: false
 <HomeUpdates />
 
 <HomeCta>
-<p>🎄 25 грудня наживо: <a href="/streams/033">рекап 2026 року разом →</a> 1 січня — побажання і плани на 2027.</p>
+<p>🎄 1 січня наживо: <a href="/streams/034">плани на 2027, ваші і мої →</a></p>
 <p>❓ Готуємо стрім-Q&A з HR — <a href="https://docs.google.com/forms/d/e/1FAIpQLScp5o4adXkbtprdNb0aKncT-pvnbZRIkBhtfj9KCuS2v1hRjg/viewform?usp=publish-editor" target="_blank" rel="noopener">залиш своє питання анонімно →</a></p>
 </HomeCta>

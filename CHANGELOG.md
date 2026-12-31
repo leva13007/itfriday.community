@@ -3,6 +3,16 @@
 Versioning: `1.<stream>.<patch>` — see "Versioning" in `CLAUDE.md`.
 Newest first. Not published on the site (`srcExclude`).
 
+## 1.34.0 — 2026-12-31
+
+### Added
+- Stream #034 announce (1 Jan 2027): solo holiday episode «13 планів на 2027» / “13 Plans for 2027” (UA + EN, `community`), cover `034.png` + `034.webp`
+- Speaker profile `oleh-levchenko`: #034 appearance row
+
+### Changed
+- Home CTA, schedule page and the St. Nicholas letters post (UA + EN): 1 Jan is live, letters accepted until that stream starts
+- Stream #001 (UA + EN): host experience line — 9+ years in development, 7+ of them with JavaScript
+
 ## 1.33.7 — 2026-12-29
 
 ### Added

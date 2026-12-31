@@ -12,7 +12,7 @@ description: "IT Friday stream schedule: every Friday at 19:00 London / 21:00 Ky
 
 Streams go live **every Friday at 19:00 London / 21:00 Kyiv**.
 
-> 🎄 **25 December** is a live holiday episode: [our 2026 recap together](/en/streams/033). **1 January** is a holiday episode with wishes and plans for 2027.
+> 🎄 **1 January** is a live holiday episode: [plans for 2027, yours and mine](/en/streams/034).
 
 ## Stay updated
 
